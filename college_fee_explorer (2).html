@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Fee Explorer 2026–27 | The SAGE Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0d1b2a;
+  --navy2: #162436;
+  --navy3: #1e3148;
+  --gold: #c9a84c;
+  --gold2: #e2c270;
+  --gold3: #f0d898;
+  --white: #ffffff;
+  --off: #f4f1eb;
+  --muted: #8a9bb0;
+  --border: rgba(201,168,76,0.18);
+  --border2: rgba(201,168,76,0.35);
+  --card: rgba(255,255,255,0.04);
+  --card-hover: rgba(255,255,255,0.07);
+  --danger: #e05a5a;
+  --success: #4caf80;
+  --radius: 10px;
+  --radius2: 16px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--navy2);
+  border-bottom: 1px solid var(--border2);
+  padding: 0 40px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.logo { display: flex; align-items: center; gap: 14px; }
+.logo-mark {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Serif Display', serif;
+  font-size: 18px; color: var(--navy); font-weight: 400;
+}
+.logo-text { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--white); letter-spacing: .01em; }
+.logo-sub { font-size: 11px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-top: -2px; }
+.header-badge {
+  font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--gold); background: rgba(201,168,76,.1);
+  border: 1px solid var(--border2); border-radius: 20px;
+  padding: 4px 14px;
+}
+
+/* ── HERO ── */
+.hero {
+  padding: 56px 40px 40px;
+  background: linear-gradient(180deg, var(--navy2) 0%, var(--navy) 100%);
+  border-bottom: 1px solid var(--border);
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -80px; right: -80px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(201,168,76,.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-label {
+  font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.hero-label::before { content: ''; width: 24px; height: 1px; background: var(--gold); display: inline-block; }
+.hero-title { font-family: 'DM Serif Display', serif; font-size: 40px; line-height: 1.15; color: var(--white); margin-bottom: 12px; }
+.hero-title em { font-style: italic; color: var(--gold2); }
+.hero-sub { font-size: 15px; color: var(--muted); max-width: 520px; }
+.hero-stats { display: flex; gap: 32px; margin-top: 28px; }
+.stat { }
+.stat-num { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--gold2); }
+.stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-top: 2px; }
+
+/* ── SEARCH PANEL ── */
+.search-wrap { padding: 28px 40px 0; }
+.search-panel {
+  background: var(--navy2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius2);
+  padding: 20px 24px;
+}
+.search-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr auto;
+  gap: 12px; align-items: end;
+}
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field-label { font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.input-wrap { position: relative; }
+.input-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.input-wrap input {
+  width: 100%; height: 42px; padding: 0 14px 0 38px;
+  background: var(--navy3); border: 1px solid var(--border);
+  border-radius: var(--radius); color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 14px;
+  outline: none; transition: border-color .2s;
+}
+.input-wrap input::placeholder { color: var(--muted); }
+.input-wrap input:focus { border-color: var(--gold); }
+select {
+  width: 100%; height: 42px; padding: 0 14px;
+  background: var(--navy3); border: 1px solid var(--border);
+  border-radius: var(--radius); color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 14px;
+  outline: none; cursor: pointer; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a9bb0' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center;
+  transition: border-color .2s;
+}
+select:focus { border-color: var(--gold); }
+select option { background: var(--navy2); }
+.search-btn {
+  height: 42px; padding: 0 28px;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  border: none; border-radius: var(--radius);
+  color: var(--navy); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600;
+  cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 8px;
+  transition: opacity .15s, transform .1s;
+}
+.search-btn:hover { opacity: .9; }
+.search-btn:active { transform: scale(.98); }
+
+/* ── FILTER CHIPS ── */
+.filter-row { display: flex; align-items: center; gap: 8px; padding: 16px 40px 0; flex-wrap: wrap; }
+.filter-chip {
+  font-size: 12px; font-weight: 500; padding: 5px 14px;
+  border-radius: 20px; border: 1px solid var(--border2);
+  color: var(--muted); cursor: pointer; background: transparent;
+  transition: all .15s;
+}
+.filter-chip:hover { border-color: var(--gold); color: var(--gold); }
+.filter-chip.on { background: rgba(201,168,76,.12); border-color: var(--gold); color: var(--gold2); }
+
+/* ── RESULTS BAR ── */
+.results-bar { display: flex; align-items: center; justify-content: space-between; padding: 20px 40px 12px; }
+.results-count { font-size: 13px; color: var(--muted); }
+.results-count strong { color: var(--gold2); }
+.sort-wrap { display: flex; align-items: center; gap: 8px; }
+.sort-label { font-size: 12px; color: var(--muted); }
+.sort-select {
+  height: 34px; padding: 0 32px 0 12px; font-size: 13px;
+  background: var(--navy2); border: 1px solid var(--border); border-radius: var(--radius);
+  color: var(--white); width: auto; min-width: 170px;
+}
+
+/* ── GRID ── */
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; padding: 0 40px 40px; }
+
+/* ── CARD ── */
+.fee-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  padding: 20px;
+  cursor: pointer;
+  transition: border-color .2s, background .2s, transform .15s;
+  position: relative; overflow: hidden;
+}
+.fee-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0; transition: opacity .2s;
+}
+.fee-card:hover { background: var(--card-hover); border-color: var(--border2); transform: translateY(-1px); }
+.fee-card:hover::before { opacity: 1; }
+.fee-card.selected { border-color: var(--gold); background: rgba(201,168,76,.06); }
+.fee-card.selected::before { opacity: 1; }
+
+.card-college { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 4px; line-height: 1.3; }
+.card-course-branch {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  font-size: 12px; color: var(--muted); margin-bottom: 16px;
+}
+.card-course { color: var(--gold3); font-weight: 500; }
+.cdot { color: var(--border2); }
+
+.fee-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.fee-box { background: rgba(255,255,255,.04); border-radius: 8px; padding: 10px 12px; }
+.fee-box-label { font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+.fee-box-val { font-size: 15px; font-weight: 600; color: var(--white); }
+.fee-box.accent .fee-box-val { color: var(--gold2); }
+
+.card-total { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 12px; }
+.card-total-label { font-size: 12px; color: var(--muted); }
+.card-total-val { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--gold2); }
+
+.card-actions { display: flex; justify-content: flex-end; margin-top: 12px; }
+.cmp-btn {
+  font-size: 12px; font-weight: 500; padding: 5px 14px;
+  border: 1px solid var(--border2); border-radius: 20px;
+  background: transparent; color: var(--muted); cursor: pointer;
+  transition: all .15s;
+}
+.cmp-btn:hover { border-color: var(--gold); color: var(--gold); }
+.cmp-btn.added { border-color: var(--gold); color: var(--gold2); background: rgba(201,168,76,.1); }
+
+/* ── EMPTY STATE ── */
+.empty {
+  grid-column: 1/-1; text-align: center; padding: 60px 20px;
+  border: 1px dashed var(--border2); border-radius: var(--radius2);
+}
+.empty-icon { font-size: 40px; color: var(--muted); margin-bottom: 12px; }
+.empty-title { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--white); margin-bottom: 6px; }
+.empty-sub { font-size: 13px; color: var(--muted); }
+
+/* ── COMPARE BAR ── */
+.compare-bar {
+  position: sticky; bottom: 0; z-index: 90;
+  background: var(--navy2); border-top: 1px solid var(--gold);
+  padding: 14px 40px;
+  display: none; align-items: center; gap: 16px;
+  box-shadow: 0 -8px 32px rgba(0,0,0,.4);
+}
+.compare-bar.show { display: flex; }
+.cbar-label { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.cbar-chips { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; }
+.cbar-chip {
+  font-size: 12px; font-weight: 500;
+  background: rgba(201,168,76,.1); border: 1px solid var(--border2);
+  border-radius: 20px; padding: 4px 12px;
+  display: flex; align-items: center; gap: 8px; color: var(--gold3);
+}
+.cbar-chip button { background: none; border: none; cursor: pointer; color: var(--muted); font-size: 16px; line-height: 1; padding: 0; transition: color .15s; }
+.cbar-chip button:hover { color: var(--danger); }
+.cbar-action {
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  border: none; border-radius: var(--radius); padding: 10px 24px;
+  color: var(--navy); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600;
+  cursor: pointer; white-space: nowrap; transition: opacity .15s;
+}
+.cbar-action:hover { opacity: .9; }
+
+/* ── COMPARE MODAL ── */
+.modal-bg {
+  display: none; position: fixed; inset: 0; z-index: 200;
+  background: rgba(13,27,42,.92); align-items: flex-start; justify-content: center;
+  padding: 40px 20px; overflow-y: auto;
+}
+.modal-bg.show { display: flex; }
+.modal {
+  background: var(--navy2); border: 1px solid var(--border2);
+  border-radius: var(--radius2); width: 100%; max-width: 960px;
+  padding: 32px; position: relative;
+}
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+.modal-title { font-family: 'DM Serif Display', serif; font-size: 24px; color: var(--white); }
+.modal-close {
+  width: 36px; height: 36px; border-radius: 50%; background: var(--navy3);
+  border: 1px solid var(--border); cursor: pointer; color: var(--muted); font-size: 18px;
+  display: flex; align-items: center; justify-content: center; transition: all .15s;
+}
+.modal-close:hover { border-color: var(--gold); color: var(--gold); }
+.cmp-table { width: 100%; border-collapse: collapse; }
+.cmp-table th {
+  background: var(--navy3); padding: 12px 16px;
+  font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--gold);
+  border: 1px solid var(--border); text-align: left;
+}
+.cmp-table td {
+  padding: 12px 16px; font-size: 14px; color: var(--white);
+  border: 1px solid var(--border); vertical-align: top;
+}
+.cmp-table tr:nth-child(even) td { background: rgba(255,255,255,.02); }
+.cmp-table .row-label { color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.cmp-table .hi { color: var(--gold2); font-weight: 600; }
+.cmp-table .lo { color: var(--success); font-weight: 600; }
+
+/* ── FOOTER ── */
+.footer {
+  border-top: 1px solid var(--border); padding: 20px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; color: var(--muted);
+}
+.footer-brand { font-family: 'DM Serif Display', serif; color: var(--gold3); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .header { padding: 0 20px; }
+  .hero { padding: 36px 20px 28px; }
+  .hero-title { font-size: 28px; }
+  .hero-stats { gap: 20px; }
+  .search-wrap { padding: 20px 20px 0; }
+  .search-grid { grid-template-columns: 1fr; }
+  .filter-row, .results-bar, .cards-grid { padding-left: 20px; padding-right: 20px; }
+  .compare-bar { padding: 12px 20px; }
+  .footer { padding: 16px 20px; flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">
+    <div class="logo-mark">S</div>
+    <div>
+      <div class="logo-text">College Fee Explorer</div>
+      <div class="logo-sub">The SAGE Group · 2026–27</div>
+    </div>
+  </div>
+  <div class="header-badge">Academic Year 2026–27</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-label">Fee Structure Portal</div>
+  <h1 class="hero-title">Find & compare <em>college fees</em><br>across all institutions</h1>
+  <p class="hero-sub">Search tuition fees across 10 colleges, 30+ courses and 40+ branches — Bhopal & Indore.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num" id="s-colleges">10</div><div class="stat-label">Institutions</div></div>
+    <div class="stat"><div class="stat-num" id="s-courses">—</div><div class="stat-label">Courses</div></div>
+    <div class="stat"><div class="stat-num" id="s-records">—</div><div class="stat-label">Fee Records</div></div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <div class="search-panel">
+    <div class="search-grid">
+      <div class="field">
+        <div class="field-label">Institution</div>
+        <div class="input-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="q" placeholder="Search by college or keyword…" oninput="go()">
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Course</div>
+        <select id="crs" onchange="syncB();go()">
+          <option value="">All Courses</option>
+        </select>
+      </div>
+      <div class="field">
+        <div class="field-label">Branch / Specialisation</div>
+        <select id="brn" onchange="go()">
+          <option value="">All Branches</option>
+        </select>
+      </div>
+      <button class="search-btn" onclick="go()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Search
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- FILTER CHIPS -->
+<div class="filter-row">
+  <span style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:600;margin-right:4px">Quick Filter:</span>
+  <button class="filter-chip on" onclick="qf(this,'')">All</button>
+  <button class="filter-chip" onclick="qf(this,'B.Tech')">B.Tech</button>
+  <button class="filter-chip" onclick="qf(this,'MBA')">MBA</button>
+  <button class="filter-chip" onclick="qf(this,'B.Pharma')">Pharmacy</button>
+  <button class="filter-chip" onclick="qf(this,'B.Sc Nursing')">Nursing</button>
+  <button class="filter-chip" onclick="qf(this,'BCA')">BCA</button>
+  <button class="filter-chip" onclick="qf(this,'M.Tech')">M.Tech</button>
+  <button class="filter-chip" onclick="qf(this,'Diploma')">Diploma</button>
+  <button class="filter-chip" onclick="qf(this,'BA LLB')">Law</button>
+</div>
+
+<!-- RESULTS BAR -->
+<div class="results-bar">
+  <div class="results-count" id="rc">Loading…</div>
+  <div class="sort-wrap">
+    <span class="sort-label">Sort by</span>
+    <select id="srt" class="sort-select" onchange="go()">
+      <option value="">Default</option>
+      <option value="asc">Fee: Low → High</option>
+      <option value="desc">Fee: High → Low</option>
+      <option value="college">College A–Z</option>
+    </select>
+  </div>
+</div>
+
+<!-- CARDS -->
+<div id="grid" class="cards-grid"></div>
+
+<!-- COMPARE BAR -->
+<div class="compare-bar" id="cbar">
+  <span class="cbar-label">Comparing:</span>
+  <div class="cbar-chips" id="chips"></div>
+  <button class="cbar-action" onclick="openModal()">Compare Now →</button>
+</div>
+
+<!-- COMPARE MODAL -->
+<div class="modal-bg" id="modal-bg" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Fee Comparison</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <span>© 2026 The SAGE Group · All fee data for academic year 2026–27 · Subject to change without notice</span>
+  <span class="footer-brand">College Fee Explorer</span>
+</footer>
+
+<script>
+const D=[
+  {c:"SAGE University Bhopal",cr:"B.Tech",b:"CSE",f:120000},
+  {c:"SAGE University Bhopal",cr:"B.Tech",b:"AI & ML",f:150000},
+  {c:"SAGE University Bhopal",cr:"B.Tech",b:"Cyber Security",f:100000},
+  {c:"SAGE University Bhopal",cr:"B.Tech",b:"Data Analytics",f:120000},
+  {c:"SAGE University Bhopal",cr:"B.Tech",b:"AI & Data Science",f:130000},
+  {c:"SAGE University Bhopal",cr:"M.Tech",b:"Cyber Security",f:45000},
+  {c:"SAGE University Bhopal",cr:"BCA",b:"AI & Data Science",f:55000},
+  {c:"SAGE University Bhopal",cr:"BCA",b:"Full Stack Development",f:80000},
+  {c:"SAGE University Bhopal",cr:"MCA",b:"General",f:45000},
+  {c:"SAGE University Bhopal",cr:"B.Sc (Hons)",b:"Agriculture",f:85000},
+  {c:"SAGE University Bhopal",cr:"B.Pharma",b:"Pharmacy",f:110000},
+  {c:"SAGE University Bhopal",cr:"D.Pharma",b:"Pharmacy",f:100000},
+  {c:"SAGE University Bhopal",cr:"M.Pharma",b:"Pharmaceutics",f:100000},
+  {c:"SAGE University Bhopal",cr:"B.Sc",b:"Microbiology",f:50000},
+  {c:"SAGE University Bhopal",cr:"B.Sc",b:"Biotechnology",f:50000},
+  {c:"SAGE University Bhopal",cr:"B.Sc",b:"Forensic Science",f:75000},
+  {c:"SAGE University Bhopal",cr:"B.Sc Nursing",b:"Nursing",f:120000},
+  {c:"SAGE University Bhopal",cr:"M.Sc Nursing",b:"Nursing",f:130000},
+  {c:"SAGE University Bhopal",cr:"BA LLB",b:"Integrated Law",f:70000},
+  {c:"SAGE University Bhopal",cr:"BBA LLB",b:"Integrated Law",f:65000},
+  {c:"SAGE University Bhopal",cr:"LLB",b:"Law",f:45000},
+  {c:"SAGE University Bhopal",cr:"LLM",b:"Law",f:55000},
+  {c:"SAGE University Bhopal",cr:"BA",b:"Arts & Humanities",f:40000},
+  {c:"SAGE University Bhopal",cr:"MA",b:"Arts & Humanities",f:35000},
+  {c:"SAGE University Bhopal",cr:"B.Design",b:"Fashion / Interior / UI-UX",f:75000},
+  {c:"SAGE University Bhopal",cr:"M.Design",b:"Design",f:65000},
+  {c:"SAGE University Bhopal",cr:"BBA",b:"HR / Marketing / Finance / IT",f:70000},
+  {c:"SAGE University Bhopal",cr:"MBA",b:"HR / Marketing / Finance / IT",f:70000},
+  {c:"SAGE University Bhopal",cr:"B.Com",b:"Commerce",f:50000},
+  {c:"SAGE University Bhopal",cr:"BA (JMC)",b:"Journalism & Mass Comm.",f:60000},
+  {c:"SAGE University Indore",cr:"B.Sc (Hons)",b:"Agriculture",f:100000},
+  {c:"SAGE University Indore",cr:"M.Sc",b:"Agriculture",f:120000},
+  {c:"SAGE University Indore",cr:"BA LLB",b:"Law",f:75000},
+  {c:"SAGE University Indore",cr:"BBA LLB",b:"Law",f:75000},
+  {c:"SAGE University Indore",cr:"LLB",b:"Law",f:75000},
+  {c:"SAGE University Indore",cr:"LLM",b:"Law",f:75000},
+  {c:"SAGE University Indore",cr:"B.Pharma",b:"Pharmacy",f:120000},
+  {c:"SAGE University Indore",cr:"D.Pharma",b:"Pharmacy",f:80000},
+  {c:"SAGE University Indore",cr:"M.Pharma",b:"Pharmaceutics",f:110000},
+  {c:"SAGE University Indore",cr:"BA",b:"Arts & Humanities",f:35000},
+  {c:"SAGE University Indore",cr:"MA",b:"Arts & Humanities",f:30000},
+  {c:"SAGE University Indore",cr:"B.Sc",b:"Forensic Science",f:70000},
+  {c:"SAGE University Indore",cr:"B.Sc",b:"Computer Science",f:35000},
+  {c:"SAGE University Indore",cr:"B.Sc",b:"Biotechnology",f:45000},
+  {c:"SAGE University Indore",cr:"B.Tech",b:"CSE",f:135000},
+  {c:"SAGE University Indore",cr:"B.Tech",b:"AI & ML",f:150000},
+  {c:"SAGE University Indore",cr:"B.Tech",b:"Cyber Security",f:150000},
+  {c:"SAGE University Indore",cr:"B.Tech",b:"Data Science",f:150000},
+  {c:"SAGE University Indore",cr:"M.Tech",b:"CSE",f:60000},
+  {c:"SAGE University Indore",cr:"B.Tech",b:"Mechanical Engineering",f:60000},
+  {c:"SAGE University Indore",cr:"B.Tech",b:"Civil Engineering",f:60000},
+  {c:"SAGE University Indore",cr:"B.Tech",b:"Electronics & Comm.",f:60000},
+  {c:"SAGE University Indore",cr:"BCA",b:"General",f:70000},
+  {c:"SAGE University Indore",cr:"BCA",b:"AI & ML",f:85000},
+  {c:"SAGE University Indore",cr:"MCA",b:"General",f:65000},
+  {c:"SAGE University Indore",cr:"BBA",b:"Core Specialisations",f:85000},
+  {c:"SAGE University Indore",cr:"MBA",b:"Core Specialisations",f:85000},
+  {c:"SAGE University Indore",cr:"MBA",b:"Agri Business Management",f:90000},
+  {c:"SAGE University Indore",cr:"B.Com",b:"Commerce",f:50000},
+  {c:"SAGE University Indore",cr:"B.Design",b:"Fashion / Interior / UI-UX / Animation",f:200000},
+  {c:"SAGE University Indore",cr:"M.Des",b:"Design",f:80000},
+  {c:"SAGE University Indore",cr:"BA (JMC)",b:"Journalism & Mass Comm.",f:50000},
+  {c:"SIRT Bhopal",cr:"B.Tech",b:"CSE",f:90000},
+  {c:"SIRT Bhopal",cr:"B.Tech",b:"AI & ML",f:90000},
+  {c:"SIRT Bhopal",cr:"B.Tech",b:"AI & Data Science",f:90000},
+  {c:"SIRT Bhopal",cr:"B.Tech",b:"Cyber Security",f:70000},
+  {c:"SIRT Bhopal",cr:"B.Tech",b:"Electronics & Comm.",f:70000},
+  {c:"SIRT Bhopal",cr:"B.Tech",b:"Mechanical Engineering",f:70000},
+  {c:"SIRT Bhopal",cr:"B.Tech",b:"Civil Engineering",f:70000},
+  {c:"SIRT Bhopal",cr:"M.Tech",b:"CSE",f:62000},
+  {c:"SIRT Bhopal",cr:"M.Tech",b:"Data Science",f:62000},
+  {c:"SIRT Bhopal",cr:"M.Tech",b:"Thermal Engineering",f:62000},
+  {c:"SIRT Bhopal",cr:"M.Tech",b:"VLSI",f:62000},
+  {c:"SIRT Bhopal",cr:"MBA",b:"General",f:65000},
+  {c:"SIRT Bhopal",cr:"BBA",b:"General",f:40000},
+  {c:"SIRT Bhopal",cr:"MCA",b:"General",f:60000},
+  {c:"SIRT Bhopal",cr:"BCA",b:"General",f:40000},
+  {c:"SIRT Bhopal",cr:"B.Pharma",b:"Pharmacy",f:100000},
+  {c:"SIRT Bhopal",cr:"M.Pharma",b:"Pharmacology",f:75000},
+  {c:"SIRT Bhopal",cr:"M.Pharma",b:"Pharmaceutics",f:75000},
+  {c:"SIRTE Bhopal",cr:"B.Tech",b:"CSE",f:60000},
+  {c:"SIRTE Bhopal",cr:"B.Tech",b:"AI & ML",f:60000},
+  {c:"SIRTE Bhopal",cr:"B.Tech",b:"AI & Data Science",f:60000},
+  {c:"SIRTE Bhopal",cr:"B.Tech",b:"Mechanical Engineering",f:60000},
+  {c:"SIRTE Bhopal",cr:"B.Tech",b:"Civil Engineering",f:60000},
+  {c:"SIRTE Bhopal",cr:"M.Tech",b:"Structural Engineering",f:62000},
+  {c:"SIRTE Bhopal",cr:"M.Tech",b:"Construction Tech. & Mgmt.",f:62000},
+  {c:"SIRTE Bhopal",cr:"M.Tech",b:"CSE",f:62000},
+  {c:"SIRTE Bhopal",cr:"M.Tech",b:"Production Engineering",f:62000},
+  {c:"SIRTE Bhopal",cr:"MBA",b:"General",f:35000},
+  {c:"SIRTE Bhopal",cr:"BBA",b:"General",f:35000},
+  {c:"SIRTE Bhopal",cr:"BCA",b:"General",f:35000},
+  {c:"SIRTE Bhopal",cr:"Diploma",b:"CSE",f:30000},
+  {c:"SIRTE Bhopal",cr:"Diploma",b:"Civil Engineering",f:30000},
+  {c:"SIRTE Bhopal",cr:"Diploma",b:"Mechanical Engineering",f:30000},
+  {c:"IES College of Technology",cr:"B.Tech",b:"CSE",f:97000},
+  {c:"IES College of Technology",cr:"B.Tech",b:"AI & ML",f:65000},
+  {c:"IES College of Technology",cr:"B.Tech",b:"AI & Data Science",f:60000},
+  {c:"IES College of Technology",cr:"B.Tech",b:"Electronics & Comm.",f:52000},
+  {c:"IES College of Technology",cr:"B.Tech",b:"Civil Engineering",f:52000},
+  {c:"IES College of Technology",cr:"B.Tech",b:"Mechanical Engineering",f:52000},
+  {c:"IES College of Technology",cr:"M.Tech",b:"Thermal Engineering",f:35000},
+  {c:"IES College of Technology",cr:"M.Tech",b:"Power System",f:35000},
+  {c:"IES College of Technology",cr:"M.Tech",b:"CSE",f:35000},
+  {c:"IES College of Technology",cr:"MBA",b:"General",f:30000},
+  {c:"IES University Bhopal",cr:"B.Tech",b:"CSE",f:73000},
+  {c:"IES University Bhopal",cr:"B.Tech",b:"AI & ML",f:65000},
+  {c:"IES University Bhopal",cr:"B.Tech",b:"Civil Engineering",f:55000},
+  {c:"IES University Bhopal",cr:"B.Tech",b:"Mechanical Engineering",f:55000},
+  {c:"IES University Bhopal",cr:"B.Tech",b:"Electronics & Comm.",f:55000},
+  {c:"IES University Bhopal",cr:"M.Tech",b:"Structural Engineering",f:50000},
+  {c:"IES University Bhopal",cr:"M.Tech",b:"Construction Tech. & Mgmt.",f:40000},
+  {c:"IES University Bhopal",cr:"M.Tech",b:"CSE",f:35000},
+  {c:"IES University Bhopal",cr:"M.Tech",b:"VLSI",f:35000},
+  {c:"IES University Bhopal",cr:"M.Tech",b:"Power System",f:35000},
+  {c:"IES University Bhopal",cr:"M.Tech",b:"Production Engineering",f:35000},
+  {c:"IES University Bhopal",cr:"B.Pharma",b:"Pharmacy (IIOP)",f:110000},
+  {c:"IES University Bhopal",cr:"B.Pharma",b:"Pharmacy (IITM)",f:90000},
+  {c:"IES University Bhopal",cr:"D.Pharma",b:"Pharmacy",f:80000},
+  {c:"IES University Bhopal",cr:"M.Pharma",b:"Pharmaceutics",f:200000},
+  {c:"IES University Bhopal",cr:"B.Ed",b:"Education",f:75000},
+  {c:"IES University Bhopal",cr:"BCA",b:"General",f:35000},
+  {c:"IES University Bhopal",cr:"BCA",b:"AI & ML",f:65000},
+  {c:"IES University Bhopal",cr:"BBA",b:"General",f:35000},
+  {c:"IES University Bhopal",cr:"MBA",b:"General",f:40000},
+  {c:"IES University Bhopal",cr:"MBA",b:"Business Analytics",f:90000},
+  {c:"IES University Bhopal",cr:"BA LLB",b:"Law",f:45000},
+  {c:"IES University Bhopal",cr:"B.Sc Nursing",b:"Nursing",f:105000},
+  {c:"IES University Bhopal",cr:"Diploma",b:"All Branches",f:40000},
+  {c:"IES University Bhopal",cr:"B.Sc",b:"Agriculture",f:45000},
+  {c:"IES University Bhopal",cr:"BA",b:"Arts & Humanities",f:20000},
+  {c:"PCST Bhopal",cr:"B.Tech",b:"CSE",f:45000},
+  {c:"PCST Bhopal",cr:"B.Tech",b:"AI & ML",f:25000},
+  {c:"PCST Bhopal",cr:"B.Tech",b:"Data Science",f:25000},
+  {c:"PCST Bhopal",cr:"B.Tech",b:"Electronics & Comm.",f:20000},
+  {c:"PCST Bhopal",cr:"B.Tech",b:"Mechanical Engineering",f:25000},
+  {c:"PCST Bhopal",cr:"M.Tech",b:"CSE",f:25000},
+  {c:"PCST Bhopal",cr:"M.Tech",b:"Structural Engineering",f:20000},
+  {c:"PCST Bhopal",cr:"M.Tech",b:"Thermal Engineering",f:20000},
+  {c:"PCST Bhopal",cr:"MBA",b:"General",f:20000},
+  {c:"PCST Bhopal",cr:"MCA",b:"General",f:20000},
+  {c:"PCST Bhopal",cr:"Diploma",b:"CSE",f:20000},
+  {c:"PCST Bhopal",cr:"Diploma",b:"Mechanical Engineering",f:20000},
+  {c:"PCST Bhopal",cr:"Diploma",b:"Electronics & Comm.",f:20000},
+  {c:"PCST Bhopal",cr:"Diploma",b:"Civil Engineering",f:20000},
+  {c:"MPU Bhopal",cr:"B.Tech",b:"CSE",f:45000},
+  {c:"MPU Bhopal",cr:"B.Tech",b:"Mechanical Engineering",f:30000},
+  {c:"MPU Bhopal",cr:"B.Tech",b:"Civil Engineering",f:30000},
+  {c:"MPU Bhopal",cr:"B.Tech",b:"Electrical Engineering",f:30000},
+  {c:"MPU Bhopal",cr:"B.Tech",b:"Electronics & Comm.",f:30000},
+  {c:"MPU Bhopal",cr:"M.Tech",b:"CSE",f:30000},
+  {c:"MPU Bhopal",cr:"M.Tech",b:"Structural Engineering",f:55000},
+  {c:"MPU Bhopal",cr:"M.Tech",b:"Construction Tech. & Mgmt.",f:50000},
+  {c:"MPU Bhopal",cr:"M.Tech",b:"Thermal Engineering",f:25000},
+  {c:"MPU Bhopal",cr:"B.Pharma",b:"Pharmacy",f:55000},
+  {c:"MPU Bhopal",cr:"D.Pharma",b:"Pharmacy",f:60000},
+  {c:"MPU Bhopal",cr:"M.Pharma",b:"Pharmaceutics",f:80000},
+  {c:"MPU Bhopal",cr:"BBA",b:"General",f:12000},
+  {c:"MPU Bhopal",cr:"MBA",b:"General",f:30000},
+  {c:"MPU Bhopal",cr:"BCA",b:"General",f:12000},
+  {c:"MPU Bhopal",cr:"B.Sc",b:"Agriculture",f:35000},
+  {c:"MPU Bhopal",cr:"M.Sc",b:"Agriculture",f:40000},
+  {c:"MPU Bhopal",cr:"B.Ed",b:"Education",f:65000},
+  {c:"MPU Bhopal",cr:"GNM",b:"Nursing",f:60000},
+  {c:"MPU Bhopal",cr:"B.Sc Nursing",b:"Nursing",f:70000},
+  {c:"Mittal Group of Institutes",cr:"B.Tech",b:"CSE",f:40000},
+  {c:"Mittal Group of Institutes",cr:"B.Tech",b:"AI & Data Science",f:40000},
+  {c:"Mittal Group of Institutes",cr:"B.Tech",b:"Electronics & Comm.",f:32000},
+  {c:"Mittal Group of Institutes",cr:"B.Tech",b:"Electrical Engineering",f:32000},
+  {c:"Mittal Group of Institutes",cr:"B.Tech",b:"Civil Engineering",f:38000},
+  {c:"Mittal Group of Institutes",cr:"B.Tech",b:"Mechanical Engineering",f:35000},
+  {c:"Mittal Group of Institutes",cr:"M.Tech",b:"Power System",f:25000},
+  {c:"Mittal Group of Institutes",cr:"M.Tech",b:"CSE",f:25000},
+  {c:"Mittal Group of Institutes",cr:"M.Tech",b:"Thermal Engineering",f:25000},
+  {c:"Mittal Group of Institutes",cr:"Diploma",b:"Mechanical Engineering",f:20000},
+  {c:"Mittal Group of Institutes",cr:"Diploma",b:"Electrical Engineering",f:25000},
+  {c:"Mittal Group of Institutes",cr:"Diploma",b:"CSE",f:25000},
+  {c:"Mittal Group of Institutes",cr:"MBA",b:"General",f:30000},
+  {c:"Mittal Group of Institutes",cr:"B.Pharma",b:"Pharmacy",f:70000},
+  {c:"Mittal Group of Institutes",cr:"D.Pharma",b:"Pharmacy",f:50000},
+  {c:"Mittal Group of Institutes",cr:"M.Pharma",b:"Pharmaceutics",f:75000},
+  {c:"Mittal Group of Institutes",cr:"M.Pharma",b:"Pharmacology",f:75000},
+  {c:"Mittal Group of Institutes",cr:"BBA",b:"General",f:26000},
+  {c:"Mittal Group of Institutes",cr:"BCA",b:"General",f:26000},
+  {c:"Mittal Group of Institutes",cr:"B.Com",b:"Commerce",f:22000},
+  {c:"Mittal Group of Institutes",cr:"B.Sc",b:"General Science",f:22000},
+  {c:"Mittal Group of Institutes",cr:"BA",b:"Arts & Humanities",f:19000},
+  {c:"Vaishnavi Group of Institutions",cr:"B.Tech",b:"CSE",f:50000},
+  {c:"Vaishnavi Group of Institutions",cr:"B.Tech",b:"AI & ML",f:45000},
+  {c:"Vaishnavi Group of Institutions",cr:"B.Tech",b:"Electrical Engineering",f:30000},
+  {c:"Vaishnavi Group of Institutions",cr:"B.Tech",b:"Civil Engineering",f:30000},
+  {c:"Vaishnavi Group of Institutions",cr:"B.Tech",b:"Mechanical Engineering",f:30000},
+  {c:"Vaishnavi Group of Institutions",cr:"M.Tech",b:"CSE",f:25000},
+  {c:"Vaishnavi Group of Institutions",cr:"B.Pharma",b:"Pharmacy",f:70000},
+  {c:"Vaishnavi Group of Institutions",cr:"D.Pharma",b:"Pharmacy",f:40000},
+  {c:"Vaishnavi Group of Institutions",cr:"MBA",b:"General",f:25000},
+  {c:"SAM Global University",cr:"B.Sc Nursing",b:"Nursing",f:85000},
+  {c:"SAM Global University",cr:"GNM",b:"Nursing",f:50000},
+  {c:"SAM Global University",cr:"B.Pharma",b:"Pharmacy",f:70000},
+  {c:"SAM Global University",cr:"D.Pharma",b:"Pharmacy",f:70000},
+  {c:"SAM Global University",cr:"M.Pharma",b:"Pharmaceutics",f:85000},
+  {c:"SAM Global University",cr:"M.Pharma",b:"Pharmacology",f:85000},
+  {c:"SAM Global University",cr:"B.Sc (Hons)",b:"Agriculture",f:40000},
+  {c:"SAM Global University",cr:"M.Sc",b:"Agriculture",f:40000},
+  {c:"SAM Global University",cr:"B.Sc",b:"Forensic Science",f:40000},
+  {c:"SAM Global University",cr:"B.Sc",b:"Biotechnology",f:25000},
+  {c:"SAM Global University",cr:"B.Sc",b:"Microbiology",f:25000},
+  {c:"SAM Global University",cr:"Diploma",b:"CSE",f:30000},
+  {c:"SAM Global University",cr:"Diploma",b:"Civil Engineering",f:30000},
+  {c:"SAM Global University",cr:"Diploma",b:"Mechanical Engineering",f:35000},
+  {c:"SAM Global University",cr:"B.Tech",b:"CSE",f:60000},
+  {c:"SAM Global University",cr:"B.Tech",b:"AI & ML",f:60000},
+  {c:"SAM Global University",cr:"B.Tech",b:"Data Science",f:60000},
+  {c:"SAM Global University",cr:"B.Tech",b:"Civil Engineering",f:32000},
+  {c:"SAM Global University",cr:"B.Tech",b:"Mechanical Engineering",f:32000},
+  {c:"SAM Global University",cr:"B.Tech",b:"Electrical Engineering",f:32000},
+  {c:"SAM Global University",cr:"M.Tech",b:"Structural Engineering",f:50000},
+  {c:"SAM Global University",cr:"M.Tech",b:"Construction Tech. & Mgmt.",f:45000},
+  {c:"SAM Global University",cr:"M.Tech",b:"CSE",f:25000},
+  {c:"SAM Global University",cr:"M.Tech",b:"AI & ML",f:25000},
+  {c:"SAM Global University",cr:"M.Tech",b:"Power System",f:25000},
+  {c:"SAM Global University",cr:"M.Tech",b:"Thermal Engineering",f:25000},
+  {c:"SAM Global University",cr:"BBA",b:"General",f:25000},
+  {c:"SAM Global University",cr:"MBA",b:"General",f:30000},
+  {c:"SAM Global University",cr:"BCA",b:"AI & ML",f:35000},
+  {c:"SAM Global University",cr:"MCA",b:"General",f:30000},
+  {c:"SAM Global University",cr:"BA",b:"Arts & Humanities",f:10000},
+  {c:"SAM Global University",cr:"BA LLB",b:"Law",f:30000},
+  {c:"SAM Global University",cr:"LLB",b:"Law",f:35000},
+  {c:"SAM Global University",cr:"LLM",b:"Law",f:45000},
+  {c:"SAM Global University",cr:"B.Ed",b:"Education",f:70000},
+  {c:"SAM Global University",cr:"B.Com",b:"Commerce",f:20000},
+  {c:"SAM Global University",cr:"BA (JMC)",b:"Journalism & Mass Comm.",f:20000},
+  {c:"Corporate Group of Institutions",cr:"B.Tech",b:"CSE",f:100000},
+  {c:"Corporate Group of Institutions",cr:"B.Tech",b:"AI & ML",f:100000},
+  {c:"Corporate Group of Institutions",cr:"B.Tech",b:"Electronics & Comm.",f:80000},
+  {c:"Corporate Group of Institutions",cr:"B.Tech",b:"Civil Engineering",f:80000},
+  {c:"Corporate Group of Institutions",cr:"B.Tech",b:"Mechanical Engineering",f:80000},
+  {c:"Corporate Group of Institutions",cr:"Diploma",b:"CSE",f:45000},
+  {c:"Corporate Group of Institutions",cr:"Diploma",b:"Civil Engineering",f:45000},
+  {c:"Corporate Group of Institutions",cr:"Diploma",b:"Mechanical Engineering",f:45000},
+  {c:"Corporate Group of Institutions",cr:"M.Tech",b:"Power System",f:30000},
+  {c:"Corporate Group of Institutions",cr:"B.Pharma",b:"Pharmacy",f:60000},
+  {c:"Corporate Group of Institutions",cr:"D.Pharma",b:"Pharmacy",f:25000},
+  {c:"Corporate Group of Institutions",cr:"MBA",b:"General",f:30000},
+  {c:"Corporate Group of Institutions",cr:"BPT",b:"Physiotherapy",f:40000},
+  {c:"Corporate Group of Institutions",cr:"BMLT",b:"Medical Lab Tech",f:56000},
+  {c:"Corporate Group of Institutions",cr:"DMLT",b:"Medical Lab Tech",f:30000},
+  {c:"SCOPE Global Skills University",cr:"B.Tech",b:"CSE",f:95000},
+  {c:"SCOPE Global Skills University",cr:"B.Tech",b:"AI & Data Science",f:95000},
+  {c:"SCOPE Global Skills University",cr:"B.Tech",b:"Cloud Computing",f:60000},
+  {c:"SCOPE Global Skills University",cr:"B.Tech",b:"Electronics & Comm.",f:40000},
+  {c:"SCOPE Global Skills University",cr:"B.Tech",b:"Electrical Engineering",f:50000},
+  {c:"SCOPE Global Skills University",cr:"B.Tech",b:"Mechanical Engineering",f:50000},
+  {c:"SCOPE Global Skills University",cr:"M.Tech",b:"CSE",f:50000},
+  {c:"SCOPE Global Skills University",cr:"MCA",b:"Cloud Computing",f:50000},
+  {c:"SCOPE Global Skills University",cr:"BCA",b:"Cloud Computing",f:32000},
+  {c:"SCOPE Global Skills University",cr:"BCA",b:"AI & ML",f:50000},
+  {c:"SCOPE Global Skills University",cr:"BCA",b:"Cyber Security",f:50000},
+  {c:"SCOPE Global Skills University",cr:"BBA",b:"Business Analytics",f:50000},
+  {c:"SCOPE Global Skills University",cr:"BBA",b:"HR / Marketing / Finance / IT",f:32000},
+  {c:"SCOPE Global Skills University",cr:"MBA",b:"Logistics & Supply Chain",f:200000},
+  {c:"SCOPE Global Skills University",cr:"MBA",b:"General",f:50000},
+  {c:"SCOPE Global Skills University",cr:"B.Com",b:"Commerce",f:25000},
+  {c:"SCOPE Global Skills University",cr:"BA",b:"Arts & Humanities",f:12000},
+  {c:"SCOPE Global Skills University",cr:"B.Sc",b:"Forensic Science",f:40000},
+  {c:"SCOPE Global Skills University",cr:"B.Sc",b:"Biotechnology",f:25000},
+  {c:"SCOPE Global Skills University",cr:"B.Sc",b:"Microbiology",f:25000},
+  {c:"SCOPE Global Skills University",cr:"M.Sc",b:"Cloud Computing",f:40000},
+  {c:"SCOPE Global Skills University",cr:"M.Sc",b:"Data Science",f:35000},
+  {c:"SCOPE Global Skills University",cr:"M.Sc",b:"AI & ML",f:35000},
+  {c:"SCOPE Global Skills University",cr:"B.Sc / BA",b:"Animation & Film Making",f:125000},
+  // ── RNTU (Rabindranath Tagore University) Raisen, MP ───────────────
+  // Engineering & Technology
+  {c:"RNTU Raisen",cr:"B.Tech",b:"CSE",f:100000},
+  {c:"RNTU Raisen",cr:"B.Tech",b:"AI & ML",f:100000},
+  {c:"RNTU Raisen",cr:"B.Tech",b:"Data Science",f:100000},
+  {c:"RNTU Raisen",cr:"B.Tech",b:"Full Stack Development",f:100000},
+  {c:"RNTU Raisen",cr:"B.Tech",b:"Electronics & Comm.",f:89000},
+  {c:"RNTU Raisen",cr:"B.Tech",b:"Electrical Engineering",f:89000},
+  {c:"RNTU Raisen",cr:"B.Tech",b:"Mechanical Engineering",f:89000},
+  {c:"RNTU Raisen",cr:"B.Tech",b:"Civil Engineering",f:60000},
+  {c:"RNTU Raisen",cr:"M.Tech",b:"Thermal Engineering",f:45000},
+  {c:"RNTU Raisen",cr:"M.Tech",b:"Production Engineering",f:45000},
+  {c:"RNTU Raisen",cr:"M.Tech",b:"CSE",f:45000},
+  {c:"RNTU Raisen",cr:"M.Tech",b:"Power System",f:45000},
+  {c:"RNTU Raisen",cr:"M.Tech",b:"Wireless & Mobile Comm.",f:45000},
+  {c:"RNTU Raisen",cr:"M.Tech",b:"VLSI",f:45000},
+  {c:"RNTU Raisen",cr:"M.Tech",b:"Structural Engineering",f:75000},
+  {c:"RNTU Raisen",cr:"Diploma",b:"Electrical Engineering",f:45000},
+  {c:"RNTU Raisen",cr:"Diploma",b:"Mechanical Engineering",f:45000},
+  {c:"RNTU Raisen",cr:"Diploma",b:"Civil Engineering",f:45000},
+  // Computer Applications
+  {c:"RNTU Raisen",cr:"BCA",b:"General",f:40000},
+  {c:"RNTU Raisen",cr:"BCA",b:"AI & ML",f:65000},
+  {c:"RNTU Raisen",cr:"BCA",b:"Full Stack Development",f:62500},
+  // Management
+  {c:"RNTU Raisen",cr:"BBA",b:"Marketing / Finance / HR / IT",f:40000},
+  {c:"RNTU Raisen",cr:"BBA",b:"Business Analytics",f:79000},
+  {c:"RNTU Raisen",cr:"BBA",b:"Hospital Administration",f:175000},
+  {c:"RNTU Raisen",cr:"MBA",b:"Marketing / Finance / HR / IT",f:65000},
+  {c:"RNTU Raisen",cr:"MBA",b:"Rural Management",f:65000},
+  {c:"RNTU Raisen",cr:"MBA",b:"Hospital Administration",f:65000},
+  {c:"RNTU Raisen",cr:"MBA",b:"Business Analytics",f:80000},
+  // Commerce
+  {c:"RNTU Raisen",cr:"B.Com",b:"Commerce",f:20000},
+  {c:"RNTU Raisen",cr:"M.Com",b:"Taxation / Management",f:20000},
+  // Science
+  {c:"RNTU Raisen",cr:"B.Sc",b:"PCM / Biology / Microbiology / Biotechnology",f:20000},
+  {c:"RNTU Raisen",cr:"B.Sc",b:"Forensic Science",f:45000},
+  {c:"RNTU Raisen",cr:"B.Sc",b:"Data Science (IBM)",f:64500},
+  {c:"RNTU Raisen",cr:"B.Sc",b:"Information Technology (IBM)",f:64500},
+  {c:"RNTU Raisen",cr:"B.Sc",b:"Computer Science (IBM)",f:64500},
+  {c:"RNTU Raisen",cr:"B.Sc",b:"Agriculture",f:100000},
+  {c:"RNTU Raisen",cr:"M.Sc",b:"Forensic Science",f:60000},
+  {c:"RNTU Raisen",cr:"M.Sc",b:"Physics / Mathematics / Chemistry",f:20000},
+  {c:"RNTU Raisen",cr:"M.Sc",b:"Biotechnology / Microbiology",f:20000},
+  {c:"RNTU Raisen",cr:"M.Sc",b:"Agriculture",f:75000},
+  // Medical Sciences
+  {c:"RNTU Raisen",cr:"B.Sc Nursing",b:"Nursing",f:95000},
+  {c:"RNTU Raisen",cr:"M.Sc Nursing",b:"Nursing",f:120000},
+  {c:"RNTU Raisen",cr:"GNM",b:"Nursing",f:90000},
+  {c:"RNTU Raisen",cr:"B.Pharma",b:"Pharmacy",f:75000},
+  {c:"RNTU Raisen",cr:"D.Pharma",b:"Pharmacy",f:65000},
+  {c:"RNTU Raisen",cr:"BPT",b:"Physiotherapy",f:60000},
+  {c:"RNTU Raisen",cr:"MPT",b:"Physiotherapy",f:100000},
+  {c:"RNTU Raisen",cr:"BMLT",b:"Medical Lab Tech",f:35000},
+  {c:"RNTU Raisen",cr:"DMLT",b:"Medical Lab Tech",f:35000},
+  // Law
+  {c:"RNTU Raisen",cr:"BA LLB",b:"Law",f:40000},
+  {c:"RNTU Raisen",cr:"LLB",b:"Law",f:40000},
+  {c:"RNTU Raisen",cr:"LLM",b:"Law",f:75000},
+  // Arts & Humanities
+  {c:"RNTU Raisen",cr:"BA",b:"Arts & Humanities",f:12000},
+  {c:"RNTU Raisen",cr:"MA",b:"Psychology / Political Science",f:25000},
+  {c:"RNTU Raisen",cr:"MA",b:"Arts & Humanities",f:20000},
+  {c:"RNTU Raisen",cr:"BA (JMC)",b:"Journalism & Mass Comm.",f:20000},
+  // Education
+  {c:"RNTU Raisen",cr:"B.Ed",b:"Education",f:60000},
+  // ── Bhabha University ──────────────────────────────────────────────
+  {c:"Bhabha University",cr:"B.Ed",b:"Education",f:55000},
+  {c:"Bhabha University",cr:"M.Ed",b:"Education",f:25000},
+  {c:"Bhabha University",cr:"D.El.Ed",b:"Education",f:40000},
+  {c:"Bhabha University",cr:"B.Sc (Hons)",b:"Agriculture",f:30000},
+  {c:"Bhabha University",cr:"Diploma",b:"Agriculture",f:20000},
+  {c:"Bhabha University",cr:"BA LLB",b:"Law",f:22500},
+  {c:"Bhabha University",cr:"LLB",b:"Law",f:25000},
+  {c:"Bhabha University",cr:"B.Pharma",b:"Pharmacy",f:55000},
+  {c:"Bhabha University",cr:"B.Pharma",b:"Pharmacy (Lateral Entry)",f:50000},
+  {c:"Bhabha University",cr:"D.Pharma",b:"Pharmacy",f:55000},
+  {c:"Bhabha University",cr:"M.Pharma",b:"Pharmacology",f:80000},
+  {c:"Bhabha University",cr:"M.Pharma",b:"Pharmaceutics",f:75000},
+  {c:"Bhabha University",cr:"B.Tech",b:"General",f:22500},
+  {c:"Bhabha University",cr:"B.Tech",b:"Lateral Entry",f:25000},
+  {c:"Bhabha University",cr:"BCA",b:"General",f:12000},
+  {c:"Bhabha University",cr:"MCA",b:"General",f:20000},
+  {c:"Bhabha University",cr:"MBA",b:"General",f:22500},
+  {c:"Bhabha University",cr:"BBA",b:"General",f:15000},
+  {c:"Bhabha University",cr:"BA",b:"Arts & Humanities",f:10000},
+  {c:"Bhabha University",cr:"MA",b:"Arts & Humanities",f:10000},
+  {c:"Bhabha University",cr:"B.Com",b:"Commerce",f:10000},
+  {c:"Bhabha University",cr:"M.Com",b:"Commerce",f:10000},
+  {c:"Bhabha University",cr:"B.Sc",b:"General Science",f:10000},
+  {c:"Bhabha University",cr:"M.Sc",b:"General Science",f:10000},
+  {c:"Bhabha University",cr:"Diploma",b:"Hotel Mgmt. & Catering (HMCT)",f:25000},
+  {c:"Bhabha University",cr:"HMCT",b:"Hotel Mgmt. & Catering",f:25000},
+  {c:"Bhabha University",cr:"BDS",b:"Dental Surgery",f:250000},
+  {c:"Bhabha University",cr:"BMLT",b:"Medical Lab Tech",f:30000},
+  {c:"Bhabha University",cr:"DMLT",b:"Medical Lab Tech",f:25000},
+];
+
+let sel=[], filt=[], qfVal='';
+const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+
+// stats
+document.getElementById('s-courses').textContent=[...new Set(D.map(d=>d.cr))].length;
+document.getElementById('s-records').textContent=D.length;
+
+// dropdowns
+const cEl=document.getElementById('crs');
+[...new Set(D.map(d=>d.cr))].sort().forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;cEl.appendChild(o);});
+
+function syncB(){
+  const cv=document.getElementById('crs').value;
+  const bEl=document.getElementById('brn');
+  bEl.innerHTML='<option value="">All Branches</option>';
+  [...new Set(D.filter(d=>!cv||d.cr===cv).map(d=>d.b))].sort().forEach(b=>{const o=document.createElement('option');o.value=b;o.textContent=b;bEl.appendChild(o);});
+}
+syncB();
+
+function qf(el,val){
+  document.querySelectorAll('.filter-chip').forEach(e=>e.classList.remove('on'));
+  el.classList.add('on');
+  qfVal=val;
+  document.getElementById('crs').value=val;
+  syncB();
+  go();
+}
+
+function go(){
+  const q=document.getElementById('q').value.toLowerCase();
+  const cv=document.getElementById('crs').value;
+  const bv=document.getElementById('brn').value;
+  const s=document.getElementById('srt').value;
+  filt=D.filter(d=>{
+    if(q&&!d.c.toLowerCase().includes(q)&&!d.b.toLowerCase().includes(q)&&!d.cr.toLowerCase().includes(q))return false;
+    if(cv&&d.cr!==cv)return false;
+    if(bv&&d.b!==bv)return false;
+    return true;
+  });
+  if(s==='asc')filt.sort((a,b)=>a.f-b.f);
+  else if(s==='desc')filt.sort((a,b)=>b.f-a.f);
+  else if(s==='college')filt.sort((a,b)=>a.c.localeCompare(b.c));
+  const rc=document.getElementById('rc');
+  rc.innerHTML=`<strong>${filt.length}</strong> result${filt.length!==1?'s':''} found`;
+  const g=document.getElementById('grid');
+  if(!filt.length){
+    g.innerHTML=`<div class="empty"><div class="empty-icon">🔍</div><div class="empty-title">No results found</div><div class="empty-sub">Try adjusting your search or filters</div></div>`;
+    return;
+  }
+  g.innerHTML=filt.map((d,i)=>{
+    const ins=sel.some(s=>s.c===d.c&&s.b===d.b&&s.cr===d.cr);
+    return `<div class="fee-card${ins?' selected':''}">
+      <div class="card-college">${d.c}</div>
+      <div class="card-course-branch">
+        <span class="card-course">${d.cr}</span>
+        <span class="cdot">·</span>
+        <span>${d.b}</span>
+      </div>
+      <div class="fee-grid">
+        <div class="fee-box accent">
+          <div class="fee-box-label">Tuition / Year</div>
+          <div class="fee-box-val">${fmt(d.f)}</div>
+        </div>
+        <div class="fee-box">
+          <div class="fee-box-label">Bus / Year</div>
+          <div class="fee-box-val">~₹18,000</div>
+        </div>
+      </div>
+      <div class="card-total">
+        <span class="card-total-label">Annual Fee</span>
+        <span class="card-total-val">${fmt(d.f)}</span>
+      </div>
+      <div class="card-actions">
+        <button class="cmp-btn${ins?' added':''}" onclick="tgl(${i})">${ins?'✓ Added to Compare':'+ Compare'}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function tgl(i){
+  const d=filt[i];
+  const ix=sel.findIndex(s=>s.c===d.c&&s.b===d.b&&s.cr===d.cr);
+  if(ix>-1)sel.splice(ix,1);
+  else if(sel.length<3)sel.push(d);
+  go();rBar();
+}
+function rBar(){
+  const bar=document.getElementById('cbar');
+  const chips=document.getElementById('chips');
+  if(!sel.length){bar.classList.remove('show');return;}
+  bar.classList.add('show');
+  chips.innerHTML=sel.map((s,i)=>`<span class="cbar-chip">${s.c} — ${s.cr} · ${s.b}<button onclick="rm(${i})" title="Remove">×</button></span>`).join('');
+}
+function rm(i){sel.splice(i,1);go();rBar();}
+function openModal(){
+  if(sel.length<2)return;
+  const fees=sel.map(s=>s.f);
+  const minF=Math.min(...fees), maxF=Math.max(...fees);
+  const rows=[
+    ['Institution',...sel.map(s=>s.c)],
+    ['Course',...sel.map(s=>s.cr)],
+    ['Branch / Specialisation',...sel.map(s=>s.b)],
+    ['Annual Tuition Fee',...sel.map(s=>{
+      const cls=s.f===minF?'lo':s.f===maxF&&sel.length>1?'hi':'';
+      return `<span class="${cls}">${fmt(s.f)}</span>`;
+    })],
+    ['Bus Fee (approx.)',...sel.map(()=>'~₹18,000')],
+    ['Est. Total / Year',...sel.map(s=>{
+      const t=s.f+18000;
+      const cls=t===minF+18000?'lo':t===maxF+18000&&sel.length>1?'hi':'';
+      return `<span class="${cls}">${fmt(t)}</span>`;
+    })],
+  ];
+  const thead=`<tr><th>Parameter</th>${sel.map(s=>`<th>${s.c}</th>`).join('')}</tr>`;
+  const tbody=rows.map((r,i)=>`<tr><td class="row-label">${r[0]}</td>${r.slice(1).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('');
+  document.getElementById('modal-body').innerHTML=`<div style="overflow-x:auto"><table class="cmp-table"><thead>${thead}</thead><tbody>${tbody}</tbody></table></div><p style="font-size:12px;color:var(--muted);margin-top:16px">* <span style="color:var(--success)">Green</span> = lowest fee &nbsp;|&nbsp; <span style="color:var(--danger)">Red</span> = highest fee &nbsp;|&nbsp; Bus fee is approximate</p>`;
+  document.getElementById('modal-bg').classList.add('show');
+}
+function closeModal(e){
+  if(!e||e.target===document.getElementById('modal-bg'))
+    document.getElementById('modal-bg').classList.remove('show');
+}
+go();
+</script>
+</body>
+</html>
